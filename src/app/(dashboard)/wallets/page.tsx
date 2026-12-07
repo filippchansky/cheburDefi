@@ -1,9 +1,17 @@
 import type { Metadata } from "next";
 
-import { PagePlaceholder } from "@/app/(dashboard)/_components/page-placeholder";
+import { ManageWallets } from "@/features/manage-wallets/manage-wallets";
 
 export const metadata: Metadata = { title: "Wallets" };
 
 export default function WalletsPage() {
-  return <PagePlaceholder title="Wallets" />;
+  return (
+    <div className="w-full max-w-6xl">
+      <h1 className="text-2xl font-semibold tracking-tight">Wallets</h1>
+      <p className="mt-2 text-sm leading-6 text-muted-foreground">
+        Manage watched addresses and choose the wallet shown on Overview.
+      </p>
+      <ManageWallets />
+    </div>
+  );
 }

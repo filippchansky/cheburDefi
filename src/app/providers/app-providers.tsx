@@ -5,7 +5,9 @@ import { ThemeProvider } from "next-themes";
 import { useState, type ReactNode } from "react";
 import { WagmiProvider } from "wagmi";
 
+import { WatchWalletProvider } from "@/entities/wallet/watch-wallet-provider";
 import { createWagmiConfig } from "@/shared/lib/web3/wagmi-config";
+import { WalletSessionProvider } from "@/shared/lib/web3/wallet-session";
 
 export function AppProviders({ children }: { children: ReactNode }) {
   // Per provider tree on the server; stable for the lifetime of the browser tree.
@@ -24,7 +26,9 @@ export function AppProviders({ children }: { children: ReactNode }) {
     >
       <WagmiProvider config={wagmiConfig} reconnectOnMount={false}>
         <QueryClientProvider client={queryClient}>
-          {children}
+          <WalletSessionProvider>
+            <WatchWalletProvider>{children}</WatchWalletProvider>
+          </WalletSessionProvider>
         </QueryClientProvider>
       </WagmiProvider>
     </ThemeProvider>
