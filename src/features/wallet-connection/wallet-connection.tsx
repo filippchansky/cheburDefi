@@ -177,7 +177,7 @@ export function WalletConnection() {
                     }}
                   >
                     <Wallet aria-hidden="true" />
-                    <span className="min-w-0 break-words">
+                    <span className="min-w-0 wrap-break-word">
                       {connector.name}
                     </span>
                   </Button>

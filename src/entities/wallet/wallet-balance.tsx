@@ -1,13 +1,13 @@
 "use client";
 
-import { ExternalLink, LoaderCircle, RefreshCw, Wallet } from "lucide-react";
+import { ChevronRight, LoaderCircle, Wallet } from "lucide-react";
 import Link from "next/link";
-import { formatUnits, type Address } from "viem";
-import { useBalance, useConnection } from "wagmi";
+import type { Address } from "viem";
+import { useConnection } from "wagmi";
 
 import { CopyAddressButton } from "@/entities/wallet/copy-address-button";
 import { useWatchWallets } from "@/entities/wallet/watch-wallet-provider";
-import { defaultChain } from "@/shared/config/chains";
+import { WalletAssets } from "@/entities/wallet/wallet-assets";
 import { useWalletSession } from "@/shared/lib/web3/wallet-session";
 import { Button } from "@/shared/ui/button";
 
@@ -65,7 +65,7 @@ export function WalletBalance() {
         <p className="mt-2 max-w-sm text-sm leading-6 text-muted-foreground">
           {session === "unavailable"
             ? "Your previous wallet could not be restored. Enable or unlock your extension, then connect again."
-            : `Use Connect wallet in the header to view your ETH balance on ${defaultChain.name}.`}
+            : "Use Connect wallet in the header to view your assets on Ethereum and Arbitrum One."}
         </p>
         <Button asChild variant="ghost" className="mt-4">
           <Link href="/wallets">Add an address to watch</Link>
@@ -85,108 +85,42 @@ function WalletBalanceCard({
   address: Address;
   name?: string;
 }) {
-  const balance = useBalance({
-    address,
-    // Read Arbitrum regardless of the network selected in the extension.
-    chainId: defaultChain.id,
-    query: { retry: false, refetchOnWindowFocus: false },
-  });
-  const hasData = balance.data != null;
-
   return (
-    <section
-      className="mt-8 w-full max-w-2xl rounded-lg border border-border bg-card p-5 text-card-foreground sm:p-6"
-      aria-labelledby="wallet-balance-heading"
-    >
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2
-          id="wallet-balance-heading"
-          className="min-w-0 break-all text-sm font-medium"
-        >
-          {name ?? "Connected wallet"}
-        </h2>
-        <span className="text-xs text-muted-foreground">
-          {defaultChain.name} · {name ? "Watch-only" : "Read-only"}
+    <div className="w-full max-w-3xl">
+      <section
+        className="flex min-w-0 items-center gap-3"
+        aria-labelledby="wallet-balance-heading"
+      >
+        <span className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-border bg-card text-muted-foreground">
+          <Wallet className="size-5" aria-hidden="true" />
         </span>
-      </div>
-      <p className="mt-4 select-all break-all font-mono text-sm leading-6 text-muted-foreground">
-        {address}
-      </p>
-      <div className="mt-1 flex flex-wrap items-center gap-2">
-        <CopyAddressButton address={address} />
-        <Button asChild variant="ghost">
-          <a
-            href={`${defaultChain.blockExplorers.default.url}/address/${address}`}
-            target="_blank"
-            rel="noopener noreferrer"
+        <div className="min-w-0 flex-1">
+          <h2
+            id="wallet-balance-heading"
+            className="truncate text-sm font-medium"
+            title={name ?? "Connected wallet"}
           >
-            <ExternalLink aria-hidden="true" />
-            View on explorer
-          </a>
-        </Button>
-      </div>
-      <div
-        className="mt-6 border-t border-border pt-6"
-        aria-live="polite"
-        aria-busy={balance.isFetching}
-      >
-        <p className="text-sm text-muted-foreground">ETH balance</p>
-        {hasData ? (
-          <p className="mt-3 break-all font-mono text-3xl font-medium tracking-tight tabular-nums">
-            {formatUnits(balance.data.value, balance.data.decimals)}{" "}
-            <span className="text-base text-muted-foreground">
-              {balance.data.symbol}
-            </span>
-          </p>
-        ) : balance.isPending ? (
-          <p className="mt-3 flex items-center gap-2 text-sm text-muted-foreground">
-            <LoaderCircle
-              className="size-4 motion-safe:animate-spin"
-              aria-hidden="true"
-            />
-            Loading balance…
-          </p>
-        ) : (
+            {name ?? "Connected wallet"}
+          </h2>
           <p
-            className="mt-3 text-3xl text-muted-foreground"
-            aria-label="Balance unavailable"
+            className="mt-1 max-w-xs truncate font-mono text-xs text-muted-foreground"
+            title={address}
           >
-            —
+            {address}
           </p>
-        )}
-        {balance.dataUpdatedAt > 0 && (
-          <p className="mt-3 text-xs text-muted-foreground">
-            Updated{" "}
-            {new Date(balance.dataUpdatedAt).toLocaleTimeString("en-GB")}
-          </p>
-        )}
-      </div>
-      {balance.isError && (
-        <p role="alert" className="mt-4 text-sm leading-6 text-destructive">
-          {hasData
-            ? "Could not refresh. The displayed balance may be out of date."
-            : "Could not load balance. Check your connection and try again."}
-        </p>
-      )}
-      <Button
-        type="button"
-        variant="ghost"
-        className="mt-4"
-        disabled={balance.isFetching}
-        onClick={() => void balance.refetch()}
-      >
-        <RefreshCw
-          className={
-            balance.isFetching ? "motion-safe:animate-spin" : undefined
-          }
-          aria-hidden="true"
-        />
-        {balance.isFetching
-          ? "Refreshing…"
-          : balance.isError
-            ? "Try again"
-            : "Refresh balance"}
-      </Button>
-    </section>
+        </div>
+        <CopyAddressButton address={address} compact />
+        <Button asChild variant="ghost" size="icon">
+          <Link
+            href="/wallets"
+            aria-label="Manage wallets"
+            title="Manage wallets"
+          >
+            <ChevronRight aria-hidden="true" />
+          </Link>
+        </Button>
+      </section>
+      <WalletAssets address={address} />
+    </div>
   );
 }

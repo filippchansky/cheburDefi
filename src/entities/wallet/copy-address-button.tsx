@@ -6,7 +6,13 @@ import type { Address } from "viem";
 
 import { Button } from "@/shared/ui/button";
 
-export function CopyAddressButton({ address }: { address: Address }) {
+export function CopyAddressButton({
+  address,
+  compact = false,
+}: {
+  address: Address;
+  compact?: boolean;
+}) {
   const [status, setStatus] = useState<"idle" | "copied" | "error">("idle");
 
   async function copyAddress() {
@@ -23,15 +29,19 @@ export function CopyAddressButton({ address }: { address: Address }) {
       <Button
         type="button"
         variant="ghost"
+        size={compact ? "icon" : "default"}
         onClick={copyAddress}
         aria-label="Copy wallet address"
+        title={status === "copied" ? "Copied" : "Copy wallet address"}
       >
         {status === "copied" ? (
           <Check aria-hidden="true" />
         ) : (
           <Copy aria-hidden="true" />
         )}
-        {status === "copied" ? "Copied" : "Copy address"}
+        <span className={compact ? "sr-only" : undefined}>
+          {status === "copied" ? "Copied" : "Copy address"}
+        </span>
       </Button>
       <span
         role="status"

@@ -138,7 +138,7 @@ function AddWalletForm({ onAdded }: { onAdded: (name: string) => void }) {
         Add a wallet
       </h2>
       <p className="mt-2 text-sm leading-6 text-muted-foreground">
-        Watch any EVM address on Arbitrum One.
+        Watch any EVM address on Ethereum and Arbitrum One.
       </p>
       <form onSubmit={submit} noValidate className="mt-5 space-y-4">
         <div className="space-y-2">

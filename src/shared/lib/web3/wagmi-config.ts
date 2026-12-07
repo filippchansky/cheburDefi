@@ -8,7 +8,7 @@ export function createWagmiConfig() {
   const config = createConfig({
     chains: supportedChains,
     transports: createTransports(),
-    // Keep native balance reads on eth_getBalance, without Multicall contract calls.
+    // Independent eth_getBalance / eth_call reads; no Multicall deployment required.
     batch: { multicall: false },
     ssr: true,
     connectors: [],

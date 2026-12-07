@@ -1,7 +1,7 @@
 import { Hexagon, LockKeyhole } from "lucide-react";
 import Link from "next/link";
 
-import { defaultChain } from "@/shared/config/chains";
+import { supportedChains } from "@/shared/config/chains";
 import { Navigation } from "@/widgets/sidebar/navigation";
 
 export function Sidebar() {
@@ -24,7 +24,7 @@ export function Sidebar() {
       <Navigation />
       <div className="border-t border-border p-3 md:p-5">
         <div className="hidden text-xs font-medium md:block">
-          {defaultChain.name}
+          {supportedChains.map((chain) => chain.name).join(" · ")}
         </div>
         <div className="flex items-center justify-center gap-2 text-xs text-muted-foreground md:mt-2 md:justify-start">
           <LockKeyhole className="size-3.5 shrink-0" aria-hidden="true" />
