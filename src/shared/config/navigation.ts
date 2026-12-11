@@ -1,6 +1,6 @@
 export const navigation = [
   { href: "/", title: "Overview" },
-  { href: "/positions", title: "Positions" },
+  { href: "/positions", title: "Liquidity Pools" },
   { href: "/analytics", title: "Analytics" },
   { href: "/wallets", title: "Wallets" },
   { href: "/settings", title: "Settings" },

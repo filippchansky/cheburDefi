@@ -27,9 +27,11 @@ export function valueInUsd(
 
 // USD amounts stay in bigint, including summation and rounding to cents.
 export function formatUsd(value: bigint): string {
-  if (value > BigInt(0) && value < cent) return "<$0.01";
-  const cents = (value + cent / BigInt(2)) / cent;
-  return `$${(cents / BigInt(100)).toLocaleString("en-US")}.${(cents % BigInt(100)).toString().padStart(2, "0")}`;
+  const sign = value < BigInt(0) ? "-" : "";
+  const absolute = value < BigInt(0) ? -value : value;
+  if (absolute > BigInt(0) && absolute < cent) return `${sign}<$0.01`;
+  const cents = (absolute + cent / BigInt(2)) / cent;
+  return `${sign}$${(cents / BigInt(100)).toLocaleString("en-US")}.${(cents % BigInt(100)).toString().padStart(2, "0")}`;
 }
 
 export function assetValuation(balance: ValuedBalance, now: number) {
@@ -47,7 +49,7 @@ export function assetValuation(balance: ValuedBalance, now: number) {
   };
 }
 
-export function walletValuation(balances: ValuedBalance[], now: number) {
+export function sumValuation(balances: ValuedBalance[], now: number) {
   const values = balances.map((balance) => assetValuation(balance, now));
   return {
     usd: values.reduce(

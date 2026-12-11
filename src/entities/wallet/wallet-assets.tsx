@@ -16,8 +16,8 @@ import { useWalletAssets } from "@/entities/wallet/use-wallet-assets";
 import {
   assetValuation,
   formatUsd,
-  walletValuation,
-} from "@/entities/wallet/usd-valuation";
+  sumValuation,
+} from "@/shared/lib/usd-valuation";
 import { supportedChains } from "@/shared/config/chains";
 import { Button } from "@/shared/ui/button";
 
@@ -28,7 +28,7 @@ export function WalletAssets({ address }: { address: Address }) {
   const [network, setNetwork] = useState("all");
   const [hideZeros, setHideZeros] = useState(false);
   const networkId = useId();
-  const valuation = walletValuation(
+  const valuation = sumValuation(
     assets.map((asset) => ({
       ...asset,
       isError: asset.isError || (prices.isError && asset.value !== BigInt(0)),

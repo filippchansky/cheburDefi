@@ -4,9 +4,9 @@ import { parseUnits } from "viem";
 import {
   assetValuation,
   formatUsd,
+  sumValuation as walletValuation,
   valueInUsd,
-  walletValuation,
-} from "@/entities/wallet/usd-valuation";
+} from "@/shared/lib/usd-valuation";
 
 const now = 1_800_000_000_000;
 const quote = { usd: "0.98000000", updatedAt: now };

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
-import { PagePlaceholder } from "@/app/(dashboard)/_components/page-placeholder";
+import { UniswapPositions } from "@/features/uniswap-positions/uniswap-positions";
 
-export const metadata: Metadata = { title: "Positions" };
+export const metadata: Metadata = { title: "Liquidity Pools" };
 
 export default function PositionsPage() {
-  return <PagePlaceholder title="Positions" />;
+  return <UniswapPositions />;
 }

@@ -66,7 +66,7 @@ export function ManageWallets() {
               </span>
             </h2>
             <span className="text-xs text-muted-foreground">
-              Active wallet is shown on Overview
+              Active wallet is used on Overview and Positions
             </span>
           </div>
           {wallets.length === 0 ? (
@@ -228,8 +228,8 @@ function ConnectedWalletChoice() {
       {activeAddress === null && (
         <p className="mt-3 text-xs text-muted-foreground">
           {ready
-            ? "Active on Overview"
-            : "Overview will use your connected wallet."}
+            ? "Active on Overview and Positions"
+            : "Overview and Positions will use your connected wallet."}
         </p>
       )}
       <Button
@@ -289,7 +289,7 @@ function WalletRow({
           }
           onClick={() => {
             setActiveAddress(wallet.address);
-            onNotice(`${wallet.name} is now active on Overview.`);
+            onNotice(`${wallet.name} is now active on Overview and Positions.`);
           }}
         >
           {active ? "Active wallet" : "Set active"}
@@ -435,7 +435,7 @@ function RemoveWallet({
           <DialogDescription className="break-words">
             Remove “{wallet.name}” from this browser’s watch list?
             {active
-              ? " Overview will use the next watched address, or your connected wallet if none remain."
+              ? " Overview and Positions will use the next watched address, or your connected wallet if none remain."
               : " You can add this address again later."}
           </DialogDescription>
         </div>

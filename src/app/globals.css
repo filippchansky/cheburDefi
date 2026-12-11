@@ -30,6 +30,8 @@
   --token-usdc-foreground: oklch(0.99 0 0);
   --token-eth: oklch(0.91 0.015 250);
   --token-eth-foreground: oklch(0.28 0.015 250);
+  --token-wbtc: oklch(0.6 0.15 60);
+  --token-wbtc-foreground: oklch(0.99 0 0);
   --network-arbitrum: oklch(0.43 0.12 250);
   --network-ethereum: oklch(0.5 0.17 275);
   --radius: 0.5rem;
@@ -91,6 +93,8 @@
   --color-token-usdc-foreground: var(--token-usdc-foreground);
   --color-token-eth: var(--token-eth);
   --color-token-eth-foreground: var(--token-eth-foreground);
+  --color-token-wbtc: var(--token-wbtc);
+  --color-token-wbtc-foreground: var(--token-wbtc-foreground);
   --color-network-arbitrum: var(--network-arbitrum);
   --color-network-ethereum: var(--network-ethereum);
   --font-sans: var(--font-geist-sans);
